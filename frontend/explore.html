@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airé - Explore</title>
+    <style>
+        /* --- UNIVERSAL RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            /* THE UNSPLASH IMAGE LINK */
+            background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), 
+                        url('https://image2url.com/r2/default/images/1771910376768-1703edae-1b7e-4c5b-9304-44039ffc34e6.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #2d3e26;
+            min-height: 100vh;
+        }
+
+        /* --- THE EDGE-TO-EDGE DASHBOARD NAVBAR --- */
+        .navbar {
+            width: 100%;
+            height: 85px;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1400px;
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo img { height: 45px; }
+        .logo span { 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            color: #5b7352; 
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a.active {
+            color: #5b7352;
+            font-weight: 700;
+            border-bottom: 2px solid #5b7352;
+            padding-bottom: 5px;
+        }
+
+        .profile-btn {
+            width: 45px;
+            height: 45px;
+            background-color: #5b7352;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* --- CONTENT WRAPPER --- */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            color: #1b2617;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .btn-main {
+            background-color: #5b7352;
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(91, 115, 82, 0.3);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 60px 40px;
+            border-radius: 60px;
+            margin: 60px 0;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .about-box h2 {
+            font-size: 2.5rem;
+            color: #2d3e26;
+            margin-bottom: 25px;
+        }
+
+        .about-box p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #444;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* --- FEATURES GRID --- */
+        .features h2 {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            color: #5b7352;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px 30px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover { transform: translateY(-10px); }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2d3e26;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="dashboard.html" class="logo">
+                <img src="https://image2url.com/r2/default/images/1771910449914-87b693f0-ed62-4179-8f00-6e2a6a68d8a8.png" alt="Airé Logo" class="logo-img">
+                <span>Airé</span>
+            </a>
+            <nav class="nav-links">
+                <a href="explore.html" class="active">Explore</a>
+                <a href="dashboard.html">Home</a>
+                <a href="journal.html">Journal</a>
+                <a href="profile.html" class="profile-btn">A</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <section class="hero">
+            <h1>Find Your Peace.<br>Unleash Your Power.</h1>
+            <p>Your AI-powered companion for mental clarity. Chat anytime, journal your thoughts, and discover a calmer you.</p>
+        </section>
+
+        <section class="about-box">
+            <h2>About Airé</h2>
+            <p>
+                Airé was created to bridge the gap between technology and mental wellness. 
+                We believe everyone deserves a safe, private space to express their thoughts. 
+                By combining AI-driven support with traditional journaling, we help you 
+                track your growth and find calm in the chaos of daily life.
+            </p>
+        </section>
+
+        <section class="features">
+            <h2>FEATURES</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>AI ChatBot: Airé</h3>
+                    <p>Your 24/7 empathetic companion. Talk through your thoughts and get instant, personalized support.</p>
+                </div>
+                <div class="card">
+                    <h3>Smart Journal</h3>
+                    <p>A private space to reflect. Our AI helps you track your mood and find patterns in your day.</p>
+                </div>
+                <div class="card">
+                    <h3>Self-Care Tools</h3>
+                    <p>Your personal wellness library. Access guided meditations and breathing exercises anytime.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
